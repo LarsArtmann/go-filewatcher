@@ -51,6 +51,9 @@ lint-fix    # nix run .#lint-fix
 test        # nix run .#test
 ```
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ## Updating vendorHash
 
 When `go.mod`/`go.sum` change, update `vendorHash` in `flake.nix`: run

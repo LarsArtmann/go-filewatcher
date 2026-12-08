@@ -201,8 +201,12 @@
                 echo "Go version: $(go version)"
                 # Redirect Go's temp dir off the tmpfs /tmp onto disk. Long
                 # sessions (many nix invocations) previously filled a 24G /tmp;
-                # a cache-backed GOTMPDIR avoids that exhaustion.
-                export GOTMPDIR="''${XDG_CACHE_HOME:-$HOME/.cache}/go-filewatcher/gotmp"
+                # a cache-backed GOTMPDIR avoids that exhaustion. The scratch
+                # dir is the host-standard /mnt/buildcache/go-tmp (owner
+                # directive 2026-11-29: /mnt/buildcache is THE cache for all
+                # Go projects, no private per-project tree under ~/.cache); a
+                # caller-exported GOTMPDIR wins.
+                export GOTMPDIR="''${GOTMPDIR:-/mnt/buildcache/go-tmp}"
                 mkdir -p "$GOTMPDIR"
                 echo "GOTMPDIR=$GOTMPDIR (disk-backed)"
               '';

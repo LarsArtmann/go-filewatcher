@@ -22,7 +22,7 @@
     }:
     let
       version = self.rev or self.dirtyRev or "dev";
-      vendorHash = "sha256-a3ng1ch2WXYLNXWeD30mytQ97srIUo6C2VQWd9IpAPA=";
+      vendorHash = "sha256-oV+HDQnrwBy+YgVq6YaeexPyhA5pBJtb+vw42Ytexaw=";
 
       src = nixpkgs.lib.fileset.toSource {
         root = ./.;
